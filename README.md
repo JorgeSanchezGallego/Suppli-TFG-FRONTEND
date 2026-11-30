@@ -1,10 +1,25 @@
 # Suppli · Frontend
 
-**Suppli** es una plataforma web de gestión de proveedores para hostelería, desarrollada como Trabajo de Fin de Grado del ciclo de **Desarrollo de Aplicaciones Web (DAW)**.
+**Suppli** es una plataforma web de gestión de proveedores para hostelería, desarrollada como Proyecto Intermodular del ciclo de **Desarrollo de Aplicaciones Web (DAW)**.
 
 El objetivo es quitarle al encargado el papel de cuello de botella en las compras. Cualquier trabajador autorizado del local puede buscar los productos que necesita, ver a qué proveedor pertenecen y preparar el pedido, que se envía al proveedor por WhatsApp con el mensaje ya formateado.
 
 > **Estado actual:** este repositorio contiene el **frontend en React**, con todas las funciones principales terminadas: landing, login y registro, catálogo, pedido en curso, envío por WhatsApp, historial, paneles del empleado, del encargado y del proveedor, gestión de locales, de empleados y de proveedores, y política de cookies. La API REST está en su propio repositorio: [Suppli-TFG-BACKEND](https://github.com/JorgeSanchezGallego/Suppli-TFG-BACKEND).
+
+> **Diagramas y memoria:** los diagramas del proyecto (clases, casos de uso, estados, secuencia y Gantt) y la memoria del Proyecto Intermodular en PDF están en el repositorio del backend, en las carpetas [`Diagramas/`](https://github.com/JorgeSanchezGallego/Suppli-TFG-BACKEND/tree/main/Diagramas) y [`Memoria/`](https://github.com/JorgeSanchezGallego/Suppli-TFG-BACKEND/tree/main/Memoria).
+
+## Demo
+
+La aplicación está desplegada:
+
+| | URL |
+|---|---|
+| Aplicación (Vercel) | https://suppli-app.vercel.app |
+| API (Render) | https://suppli-tfg-backend.onrender.com/api |
+
+> La API está en el plan gratuito de Render, que se suspende tras unos 15 minutos sin uso. La primera petición después de ese tiempo puede tardar entre 30 y 60 segundos; las siguientes van normales.
+
+Se puede entrar con los [usuarios de prueba](#usuarios-de-prueba).
 
 ---
 
@@ -53,6 +68,7 @@ frontend-app/
 ├── .env.example              # Plantilla de variables de entorno
 ├── index.html
 ├── package.json
+├── vercel.json               # Redirige todas las rutas a index.html al desplegar en Vercel
 └── vite.config.js
 ```
 
@@ -159,6 +175,20 @@ Las pruebas usan **Vitest** y están junto al código que prueban, en `src/utils
 | `pedidos.test.js` | Desde qué locales puede pedir cada rol: el empleado desde los suyos, el encargado desde los que gestiona y el proveedor desde ninguno |
 
 Resultado actual: **4 archivos y 51 pruebas superadas**.
+
+### Despliegue en Vercel
+
+El frontend está desplegado en Vercel desde la rama `main`, y cada cambio que se sube a esa rama se vuelve a desplegar solo. Para desplegarlo en otra cuenta:
+
+1. En Vercel, **Add New → Project** e importar este repositorio. Vercel detecta que es un proyecto de Vite (compila con `npm run build` y publica la carpeta `dist`).
+2. En **Environment Variables**, añadir `VITE_API_URL` con la URL de la API desplegada, terminada en `/api` y sin barra final (por ejemplo, `https://suppli-tfg-backend.onrender.com/api`).
+3. Pulsar **Deploy**.
+
+> **La variable tiene que estar puesta antes de desplegar.** Vite incrusta `VITE_API_URL` en el código al compilar, así que si se añade o se cambia después hay que volver a desplegar (**Deployments → ⋯ → Redeploy**). Si la app intenta llamar a `localhost:3000`, es que la variable no se aplicó.
+
+El archivo `vercel.json` hace que Vercel sirva siempre `index.html`. Sin él, al recargar o abrir directamente una ruta como `/historial` Vercel daría un 404, porque esas rutas solo las conoce React Router.
+
+El dominio `suppli-app.vercel.app` es un subdominio gratuito de Vercel, añadido en **Settings → Domains**.
 
 ### Usuarios de prueba
 
@@ -324,11 +354,12 @@ Los errores que devuelve la API, como "Usuario o contraseña incorrectos" o "El 
 - [x] Borrado de pedidos según el rol
 - [x] **Política de cookies** con aviso, y tipografía servida desde la propia app
 - [x] **Pruebas unitarias** con Vitest de la lógica de `utils/`
+- [x] **Despliegue** en Vercel
 - [ ] Más adelante: gestión de propinas y solicitud de días libres para el personal
 
 ---
 
 ## Autor
 
-**Jorge Sánchez Gallego**: TFG del ciclo de Desarrollo de Aplicaciones Web
+**Jorge Sánchez Gallego**: Proyecto Intermodular del ciclo de Desarrollo de Aplicaciones Web
 Tutor: José Manuel Villar Ferradal
