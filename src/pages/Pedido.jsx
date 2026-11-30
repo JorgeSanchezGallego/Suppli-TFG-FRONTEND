@@ -160,21 +160,26 @@ export default function Pedido() {
           <h2 className="text-xl font-semibold">Productos</h2>
           <ul className="mt-4 divide-y divide-arena">
             {pedido.lineas.map(({ producto, cantidad }) => (
-              <li key={producto._id} className="flex flex-wrap items-center gap-4 py-4">
-                <img src={producto.imagen} alt="" className="size-14 shrink-0 rounded-2xl object-cover" />
-                <div className="min-w-0 flex-1">
-                  <p className="font-medium">{producto.nombre}</p>
+              <li
+                key={producto._id}
+                className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-x-4 gap-y-3 py-4 sm:grid-cols-[3.5rem_minmax(0,1fr)_auto]"
+              >
+                <img src={producto.imagen} alt="" className="size-14 rounded-2xl object-cover" />
+                <div className="min-w-0">
+                  <p className="font-medium break-words">{producto.nombre}</p>
                   <p className="text-sm text-cafe-suave">
                     {euros(producto.precio)} / {producto.medida} · {cantidadConMedida(cantidad, producto.medida)}
                   </p>
                 </div>
-                <SelectorCantidad
-                  compacto
-                  producto={producto}
-                  cantidad={cantidad}
-                  onCambiar={(nueva) => pedido.cambiarCantidad(producto, nueva)}
-                />
-                <p className="w-20 text-right font-semibold">{euros(producto.precio * cantidad)}</p>
+                <div className="col-start-2 flex items-center justify-between gap-4 sm:col-start-3">
+                  <SelectorCantidad
+                    compacto
+                    producto={producto}
+                    cantidad={cantidad}
+                    onCambiar={(nueva) => pedido.cambiarCantidad(producto, nueva)}
+                  />
+                  <p className="w-20 text-right font-semibold whitespace-nowrap">{euros(producto.precio * cantidad)}</p>
+                </div>
               </li>
             ))}
           </ul>
