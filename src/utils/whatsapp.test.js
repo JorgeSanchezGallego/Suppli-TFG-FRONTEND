@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { enlaceWhatsApp, mensajePedido, telefonoInternacional } from './whatsapp.js'
 
 const pedido = {
-  proveedor: { nombre_empresa: 'Exclusivas Ramírez', nombre_persona: 'Manolo Tajuelo', telefono: '611000002' },
+  proveedor: { nombre_empresa: 'Exclusivas Ramírez', nombre_persona: 'Javier Ortiz', telefono: '611000002' },
   bar: { nombre: 'Noray' },
   lineas: [
     { producto: { nombre: 'Corona 330ml (caja 24)', medida: 'caja' }, cantidad: 4 },
@@ -23,7 +23,7 @@ describe('mensajePedido', () => {
     vi.setSystemTime(new Date(2026, 10, 26, 10, 0))
     expect(mensajePedido(pedido)).toBe(
       [
-        'Hola Manolo, buenos días.',
+        'Hola Javier, buenos días.',
         'Te escribo desde Noray para hacerte el siguiente pedido:',
         '',
         '- Corona 330ml (caja 24): 4 cajas',
@@ -34,13 +34,13 @@ describe('mensajePedido', () => {
 
   it('cambia el saludo según la hora', () => {
     vi.setSystemTime(new Date(2026, 10, 26, 13, 59))
-    expect(mensajePedido(pedido)).toMatch(/^Hola Manolo, buenos días\./)
+    expect(mensajePedido(pedido)).toMatch(/^Hola Javier, buenos días\./)
 
     vi.setSystemTime(new Date(2026, 10, 26, 14, 0))
-    expect(mensajePedido(pedido)).toMatch(/^Hola Manolo, buenas tardes\./)
+    expect(mensajePedido(pedido)).toMatch(/^Hola Javier, buenas tardes\./)
 
     vi.setSystemTime(new Date(2026, 10, 26, 21, 0))
-    expect(mensajePedido(pedido)).toMatch(/^Hola Manolo, buenas noches\./)
+    expect(mensajePedido(pedido)).toMatch(/^Hola Javier, buenas noches\./)
   })
 
   it('saluda sin nombre si el proveedor no tiene persona de contacto', () => {
@@ -68,8 +68,8 @@ describe('telefonoInternacional', () => {
 
 describe('enlaceWhatsApp', () => {
   it('crea el enlace wa.me con el teléfono y el mensaje codificado', () => {
-    const enlace = enlaceWhatsApp('611000002', 'Hola Manolo,\n- Corona: 4 cajas')
-    expect(enlace).toBe('https://wa.me/34611000002?text=Hola%20Manolo%2C%0A-%20Corona%3A%204%20cajas')
+    const enlace = enlaceWhatsApp('611000002', 'Hola Javier,\n- Corona: 4 cajas')
+    expect(enlace).toBe('https://wa.me/34611000002?text=Hola%20Javier%2C%0A-%20Corona%3A%204%20cajas')
   })
 
   it('el mensaje se recupera igual al decodificar el enlace', () => {

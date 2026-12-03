@@ -280,7 +280,7 @@ Desde **Revisar pedido** se llega a `/pedido`. Al pulsar **Enviar por WhatsApp**
 Ejemplo de mensaje:
 
 ```
-Hola Manolo, buenas tardes.
+Hola Javier, buenas tardes.
 Te escribo desde Noray para hacerte el siguiente pedido:
 
 - Corona 330ml (caja 24): 4 cajas
